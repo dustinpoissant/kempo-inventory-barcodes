@@ -4,6 +4,10 @@ All notable changes to `kempo-inventory-barcodes` are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Paper size and orientation on the print page.** Choose US Letter, US Legal, Tabloid, A3, A4, A5, A6, 4 × 6 in or the site's own paper, in portrait or landscape; the labels are laid out again for the choice, which is remembered on that device. Also `?paper=` and `?orientation=` on the print address.
+
 ### Changed
 
 - The SDK sends its requests through kempo's shared request layer (`/kempo/fetch.js`), so repeated reads are shared. Requires kempo 4.13.0 or later.

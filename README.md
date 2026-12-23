@@ -43,14 +43,14 @@ Everyone who may read the inventory can make print sheets. A sheet is one person
 
 - **`/inventory-barcodes/`** lists your sheets and makes a new one.
 - **`/inventory-barcodes/sheet?id=…`** edits one. Search for an item or **Scan to add**, choose how many copies, **Add to sheet**. Each line has its copies, whether the item's **name** is printed above the barcode, and (when the item has several codes) which code to print. A sheet has one line per code, so adding an item that is already on it adds to its line, even when two devices add at once.
-- **`/inventory-barcodes/print/<sheet id>`** is the page of labels, as many per sheet of paper as fit. Lines run on from one another with no part-filled pages between them, and a sheet with more labels than a page holds continues on the next page.
+- **`/inventory-barcodes/print/<sheet id>`** is the page of labels, as many per sheet of paper as fit. Its toolbar has a **paper size** (US Letter, US Legal, Tabloid, A3, A4, A5, A6, 4 × 6 in, or the site's own paper from the settings) and an **orientation** (portrait or landscape); the page re-lays out the labels for the choice, and the choice is remembered on that device. The same can be asked for in the address: `?paper=a4&orientation=landscape`. If the labels do not fit the chosen paper, a notice says so. Lines run on from one another with no part-filled pages between them, and a sheet with more labels than a page holds continues on the next page.
 - **`/inventory-barcodes/item?id=…`** is an item's codes, with **Add to print sheet** for that item.
 
 An item with no code is given one the first time it goes on a sheet: its SKU when that is a real product code, otherwise a made-up one.
 
 **Printing.** In the print dialog choose scale **100% (Actual size)**, not Fit to page, or the labels will not match their size. Labels were checked by reading a rendering of each at its printed size with the same ZXing decoder the scanner uses. Let ink dry before taping, and tape clear tape over the whole label.
 
-The print page is the one place this extension writes CSS: the paper and label sizes are settings, so they cannot be utility classes. It is a standalone page that needs nothing from the site.
+The paper size and orientation are chosen when printing; the settings' paper size is the default. The print page is the one place this extension writes CSS: the paper and label sizes are settings, so they cannot be utility classes. It is a standalone page that needs nothing from the site.
 
 ## Label format
 

@@ -188,6 +188,9 @@ describe('http', { skip: reachable ? false : 'no throwaway database (set DATABAS
       assert.match(printed.headers['Content-Type'], /text\/html/);
       assert.equal(printed.text.match(/class="label"/g).length, 6);
       assert.ok(printed.text.includes('Renamed'));
+      const landscape = await call(printGET, { cookies: viewer.cookies, params: { id }, query: { paper: 'a4', orientation: 'landscape' } });
+      assert.equal(landscape.status, 200);
+      assert.match(landscape.text, /@page \{ size: 11\.69in 8\.27in;/);
 
       assert.equal((await call(entryDELETE, { method: 'DELETE', cookies: viewer.cookies, params: { id, entryId } })).json.entries.length, 0);
       assert.equal((await call(sheetsGET, { cookies: viewer.cookies })).json.sheets.length, 1);

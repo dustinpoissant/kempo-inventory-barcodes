@@ -7,6 +7,7 @@ import { kempoInventoryBarcode, kempoInventoryBarcodeSheet, kempoInventoryBarcod
 import { getCodesForItems, ensurePrimary } from './barcodes.js';
 import { getConfig } from './config.js';
 import { layoutSheet, gridOf } from './layout.js';
+import { resolvePaper } from './paper.js';
 import { labelFor, formatContext } from './formats.js';
 
 /*
@@ -282,14 +283,15 @@ export const removeEntry = async (sheetId, entryId, { userId, manage }) => {
   The sheet laid out for printing: what the print page draws. Lines whose item or code is gone are left out.
   Resolves to [null, { title, layout, config }] with a layout whose labels are { code, name, showText }.
 */
-export const getPrintout = async (id, who) => {
+export const getPrintout = async (id, who, paperChoice = {}) => {
   const [error, data] = await getSheet(id, who);
   if(error) return [error, null];
-  const config = await getConfig();
+  const siteConfig = await getConfig();
+  const config = resolvePaper(siteConfig, paperChoice);
   const [layoutError, layout] = layoutSheet(
     data.entries.filter(entry => !entry.missing).map(entry => ({ quantity: entry.quantity, code: entry.code, name: entry.labelText, showText: entry.showText })),
     config,
   );
   if(layoutError) return [layoutError, null];
-  return [null, { title: data.sheet.name, layout, config }];
+  return [null, { title: data.sheet.name, layout, config, siteSize: { width: siteConfig.sheetWidth, height: siteConfig.sheetHeight } }];
 };
